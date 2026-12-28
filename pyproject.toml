@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentknit-acp"
+version = "0.1.0"
+description = "Agent Client Protocol (ACP) server for agentknit coding agents, with a Harness Remote profile."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+authors = [{name = "agentknit contributors"}]
+dependencies = ["agentknit[keyring]>=0.1067,<1"]
+
+[project.urls]
+Repository = "https://github.com/monperrus/agentknit-acp"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "pytest-xdist>=3", "mypy>=1.15", "ruff>=0.12"]
+
+[project.scripts]
+agentknit-acp = "agentknit_acp._cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agentknit_acp"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n 4"
+
+[tool.mypy]
+strict = true
+packages = ["agentknit_acp"]
