@@ -69,10 +69,6 @@ class _Worker:
             # A provider that reports no cache accounting must be declared as such.
             strict_cache_proof=bool(model["schema"].get("strict_cache_proof", True)),
         )
-        # agentknit journals its system prompt at every open and replays them all on resume. The
-        # system messages it adds on purpose, to reveal deferred tools, carry "tools".
-        messages = self._session["messages"]
-        messages[1:] = [m for m in messages[1:] if m["role"] != "system" or "tools" in m]
 
     def prompt(self, text: str, cancel: agentknit.CancelToken) -> dict[str, Any]:
         if self._session is None:
